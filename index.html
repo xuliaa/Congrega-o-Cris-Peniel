@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Congregação Cristã Peniel </title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Congregação Cristã Peniel</h1>
+      <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h2>Congregação Cristã Peniel</h2>
+        <p>Descrição da Igreja</p>
+        <a class="btn" href="#sobre">Saiba mais</a>
+      </div>
+    </section>
+    <section id="sobre" class="cards container">
+      <article class="card">
+        <h3>Missão</h3>
+        <p>Compartilhar amor e fé.</p>
+      </article>
+      <article class="card">
+        <h3>Visão</h3>
+        <p>Crescer em comunidade.</p>
+      </article>
+      <article class="card">
+        <h3>Valores</h3>
+        <p>Respeito, serviço e adoração.</p>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Cris Peniel</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
