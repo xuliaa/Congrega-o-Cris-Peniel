@@ -50,3 +50,550 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Congregação Cristã Peniel</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="public/logO.jpeg" rel="stylesheet" />
+
+    <style>
+      /* ====== Paleta ======
+       --cinza-escuro: #2b2b2b (texto)
+       --cinza-claro: #f3f4f6 (fundo)
+       --dourado:     #c99b2d (acento)
+       --preto:       #0b0b0b
+       --branco:      #ffffff
+    */
+      :root {
+        --cinza-escuro: #2b2b2b;
+        --cinza-claro: #f3f4f6;
+        --dourado: #c99b2d;
+        --preto: #0b0b0b;
+        --branco: #ffffff;
+        --radius: 12px;
+        --maxw: 1100px;
+        --gutter: 1.25rem;
+        --muted: #6b7280;
+        --glass: rgba(255, 255, 255, 0.7);
+      }
+
+      /* Reset / base */
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        background: linear-gradient(180deg, var(--cinza-claro), #ffffff);
+        color: var(--cinza-escuro);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.5;
+        padding: 1.25rem;
+        display: flex;
+        justify-content: center;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: var(--maxw);
+        padding: 1rem;
+      }
+
+      /* Header */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem;
+        background: var(--branco);
+        border-radius: var(--radius);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        position: sticky;
+        top: 1rem;
+        z-index: 20;
+      }
+
+      .brand {
+        display: flex;
+        gap: 0.9rem;
+        align-items: center;
+        text-decoration: none;
+        color: inherit;
+      }
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--preto), #333);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--dourado);
+        font-weight: 800;
+        font-size: 1.05rem;
+        box-shadow: 0 8px 18px rgba(3, 7, 18, 0.06);
+        overflow: hidden;
+      }
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 1.05rem;
+      }
+      .brand p {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      nav {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+      }
+      nav a {
+        text-decoration: none;
+        color: var(--cinza-escuro);
+        padding: 0.5rem 0.7rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.92rem;
+      }
+      .cta {
+        background: var(--dourado);
+        color: var(--preto);
+        box-shadow: 0 8px 18px rgba(201, 155, 45, 0.12);
+      }
+
+      /* Hero */
+      .hero {
+        margin-top: 1rem;
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 1.25rem;
+        align-items: start;
+      }
+      .card {
+        background: var(--branco);
+        border-radius: var(--radius);
+        padding: 1.2rem;
+        box-shadow: 0 12px 28px rgba(6, 12, 20, 0.06);
+      }
+
+      .eyebrow {
+        color: var(--dourado);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+      }
+      .hero h2 {
+        margin: 0.3rem 0 0.65rem 0;
+        font-size: 1.55rem;
+      }
+      .hero p {
+        color: var(--muted);
+        margin: 0 0 1rem 0;
+      }
+
+      .actions {
+        display: flex;
+        gap: 0.6rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.6rem 0.9rem;
+        border-radius: 10px;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 0.95rem;
+      }
+      .btn.primary {
+        background: var(--preto);
+        color: var(--branco);
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1px solid rgba(11, 11, 11, 0.06);
+        color: var(--cinza-escuro);
+      }
+
+      /* Hero right */
+      .hero-media {
+        border-radius: var(--radius);
+        overflow: hidden;
+        min-height: 260px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        position: relative;
+        background: linear-gradient(180deg, #fff8e6, #ffffff);
+      }
+      .hero-media img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        display: block;
+      }
+      .quote {
+        padding: 1rem;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.9),
+          rgba(255, 255, 255, 0.8)
+        );
+        border-top: 1px solid rgba(11, 11, 11, 0.03);
+      }
+      .quote p {
+        margin: 0;
+        font-weight: 600;
+        color: var(--cinza-escuro);
+      }
+
+      /* grid sections */
+      .grid {
+        margin-top: 1rem;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+      .card h3 {
+        margin: 0 0 0.6rem 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .ministry-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .ministry-list li {
+        display: flex;
+        gap: 0.7rem;
+        align-items: center;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--dourado);
+        display: inline-block;
+      }
+
+      /* events */
+      .events {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      .event {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        padding: 0.6rem;
+        border-radius: 10px;
+        border: 1px solid rgba(11, 11, 11, 0.03);
+        background: linear-gradient(180deg, #ffffff, #fbfbfb);
+      }
+      .event .date {
+        min-width: 72px;
+        text-align: center;
+        font-weight: 700;
+        color: var(--preto);
+      }
+
+      /* contact */
+      .contact {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      form.contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      input,
+      textarea {
+        padding: 0.7rem;
+        border-radius: 8px;
+        border: 1px solid rgba(11, 11, 11, 0.06);
+        font-size: 0.95rem;
+        outline: none;
+        background: transparent;
+      }
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      footer {
+        margin-top: 1.25rem;
+        padding: 1rem;
+        border-radius: 8px;
+        background: var(--white, #fff);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      /* responsive */
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .contact {
+          grid-template-columns: 1fr;
+        }
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        nav {
+          display: none;
+        }
+      }
+      @media (max-width: 640px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-media img {
+          height: 200px;
+        }
+      }
+
+      /* small utilities */
+      .small {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .center {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" role="main">
+      <!-- Header -->
+      <header>
+        <a class="brand" href="#">
+          <div class="logo" aria-hidden="true">
+            <!-- imagem enviada (path local) -->
+            <img src="public/logO.jpeg" alt="public" />
+          </div>
+          <div>
+            <h1>Congregação Cristã Peniel</h1>
+            <p class="small">Igreja — fé, comunhão e serviço</p>
+          </div>
+        </a>
+
+        <nav aria-label="Navegação principal">
+          <a href="#sobre">Sobre</a>
+          <a href="#ministerios">Ministérios</a>
+          <a href="#eventos">Eventos</a>
+          <a class="cta" href="#contato">Contato</a>
+        </nav>
+      </header>
+
+      <!-- Hero -->
+      <section class="hero" aria-label="Apresentação">
+        <div class="card">
+          <div class="eyebrow">Bem-vindo</div>
+          <h2>Congregação Cristã Peniel</h2>
+          <p>
+            Uma comunidade de fé dedicada à adoração, ao serviço ao próximo e ao
+            crescimento espiritual. Venha participar dos cultos, Escola Bíblica
+            e dos encontros de jovens.
+          </p>
+
+          <div class="actions" role="group" aria-label="Ações principais">
+            <a class="btn primary" href="#eventos">Próximo culto</a>
+            <a class="btn ghost" href="#contato">Fale conosco</a>
+          </div>
+
+          <hr
+            style="
+              margin: 1rem 0;
+              border: none;
+              border-top: 1px solid rgba(11, 11, 11, 0.04);
+            "
+          />
+
+          <h3 id="sobre">Nossa missão</h3>
+          <p class="muted">
+            Compartilhar o evangelho, promover adoração verdadeira e cuidar da
+            comunidade local por meio de ações práticas e espirituais.
+          </p>
+        </div>
+
+        <aside class="hero-media" aria-hidden="false">
+          <!-- Substitua pelo caminho/URL que preferir -->
+          <img
+            src="/mnt/data/7e575211-ce69-4808-9b16-aa56171494bb.png"
+            alt="Fachada da Congregação Cristã Peniel"
+          />
+          <div class="quote">
+            <p>"Buscai ao Senhor enquanto se pode achar" — Isaías 55:6</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- grid: ministérios / horários / info -->
+      <section class="grid" style="margin-top: 1rem">
+        <div class="card" id="ministerios">
+          <h3>Ministérios</h3>
+          <ul class="ministry-list" aria-label="Lista de ministérios">
+            <li>
+              <span class="dot" aria-hidden="true"></span> Escola Bíblica
+              Dominical
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true"></span> Louvor e Adoração
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true"></span> Ação social e
+              visitação
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true"></span> Ministério de
+              Juventude
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Horários</h3>
+          <p class="small">
+            <strong>Domingo:</strong> Culto 9h30 | Culto à noite 19h00<br />
+            <strong>Quarta:</strong> Estudo bíblico 19h30
+          </p>
+        </div>
+
+        <div class="card center">
+          <h3>Como participar</h3>
+          <p class="small">
+            Traga sua família, participe do culto e das reuniões de estudo.
+            Entre em contato para visitas e apoio social.
+          </p>
+        </div>
+      </section>
+
+      <!-- Eventos -->
+      <section style="margin-top: 1rem" id="eventos">
+        <h2 style="margin: 0 0 0.6rem 0">Próximos eventos</h2>
+        <div class="events">
+          <div class="event card">
+            <div class="date">
+              30 Nov<br /><span class="small muted">Dom</span>
+            </div>
+            <div>
+              <strong>Culto da Família</strong>
+              <div class="muted small">9h30 — Pra todo o grupo familiar</div>
+            </div>
+          </div>
+
+          <div class="event card">
+            <div class="date">
+              03 Dez<br /><span class="small muted">Qua</span>
+            </div>
+            <div>
+              <strong>Estudo Bíblico</strong>
+              <div class="muted small">19h30 — Tema: Vida em Cristo</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contato -->
+      <section class="contact" id="contato" style="margin-top: 1rem">
+        <div class="card">
+          <h3>Fale com a igreja</h3>
+          <p class="muted small">
+            Preencha o formulário ou use os contatos ao lado. Alguém do
+            ministério responderá em breve.
+          </p>
+
+          <form
+            class="contact-form"
+            onsubmit="event.preventDefault(); alert('Formulário de exemplo: implemente envio real se desejar.');"
+          >
+            <input type="text" name="nome" placeholder="Seu nome" required />
+            <input
+              type="email"
+              name="email"
+              placeholder="Seu e-mail"
+              required
+            />
+            <input type="text" name="assunto" placeholder="Assunto" />
+            <textarea
+              name="mensagem"
+              placeholder="Mensagem"
+              required
+            ></textarea>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap">
+              <button class="btn primary" type="submit">Enviar</button>
+              <button class="btn ghost" type="reset">Limpar</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card" aria-label="Informações de contato">
+          <h3>Contato rápido</h3>
+          <p class="muted small">
+            <strong>Endereço:</strong><br />Rua Exemplo, 123 — Bairro — Cidade /
+            Estado
+          </p>
+          <p class="muted small">
+            <strong>Telefone:</strong><br />(00) 9 0000-0000
+          </p>
+          <p class="muted small">
+            <strong>E-mail:</strong><br /><a
+              href="mailto:congregacaocristapeniel15@gmail.com"
+              >congregacaocristapeniel15@gmail.com</a
+            >
+          </p>
+
+          <div style="margin-top: 0.8rem">
+            <p class="small"><strong>CNPJ:</strong><br />40.218.592/0001-44</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <div>© <span id="year"></span> Congregação Cristã Peniel</div>
+        <div class="small muted">
+          Feito com propósito — personalize este template
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Inserir ano automaticamente
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
